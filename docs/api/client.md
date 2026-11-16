@@ -16,6 +16,7 @@ See [configuration](../getting-started/configuration.md) and the
         - backend
         - run
         - submit
+        - decode
         - status
         - details
         - results

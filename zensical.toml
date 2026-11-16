@@ -21,6 +21,7 @@ nav = [
     { "Circuits and qubits" = "guides/circuits.md" },
     { "Jobs and measurement results" = "guides/jobs-and-results.md" },
     { "Pulses and compilation" = "guides/pulses-and-compilation.md" },
+    { "Quantum error correction" = "guides/qec.md" },
   ] },
   { "Examples" = [
     { "Production Simulator" = "examples/production-simulator.md" },
