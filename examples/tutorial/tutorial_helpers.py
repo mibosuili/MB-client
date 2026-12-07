@@ -70,7 +70,11 @@ def connect_mb_cloud(
     if dotenv_path:
         load_dotenv(dotenv_path, override=False)
 
-    resolved_url = base_url or os.getenv("MB_CLOUD_BASE_URL")
+    resolved_url = (
+        base_url
+        or os.getenv("MB_CLOUD_BASE_URL")
+        or "https://cloud.mbslabs.tech"
+    )
     resolved_key = api_key or os.getenv("MB_CLOUD_API_KEY")
     target_device = preferred_device or os.getenv("MB_CLOUD_DEVICE", "simulator-gpu")
 
