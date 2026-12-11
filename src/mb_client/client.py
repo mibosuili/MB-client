@@ -16,6 +16,7 @@
 
 from collections.abc import Sequence
 import time
+from pathlib import Path
 from typing import Any
 
 import requests
@@ -117,6 +118,61 @@ class MBCloudClient(RemoteClient):
     def profile(self) -> dict:
         """Return the authenticated user's available machine time."""
         return self._request("user.me", {})
+
+    def _decoding_request(self, method: str, path: str, **request_options: Any) -> Any:
+        """Send a decoding API request and convert HTTP errors to SDK exceptions."""
+        try:
+            response = self.session.request(
+                method,
+                f"{self.base_url}/api/v1/decoding/{path}",
+                timeout=self.timeout,
+                **request_options,
+            )
+        except requests.RequestException as error:
+            raise ServerConnectionError(f"无法连接解码服务：{error}") from error
+        if not response.ok:
+            try:
+                response_error = response.json()
+                error_detail = response_error.get("error", response_error)
+                error_message = error_detail.get("message") or error_detail.get("detail")
+            except (ValueError, AttributeError):
+                error_message = None
+            raise ServerConnectionError(error_message or f"HTTP {response.status_code}")
+        if not response.content:
+            return {}
+        try:
+            return response.json()
+        except ValueError as error:
+            raise ServerConnectionError("解码服务返回了无效 JSON") from error
+
+    def decode(
+        self,
+        model: str | Path | bytes | bytearray,
+        syndromes: Any,
+        expected_observables: Any | None = None,
+        *,
+        decoder_type: str,
+        code_task: str,
+        decode_batch: bool = False,
+    ) -> "RemoteDecodingJob":
+        """Upload decoding inputs and submit a job, optionally using Relay batch decoding."""
+        from .decoding import submit_decoding
+
+        return submit_decoding(
+            self,
+            model,
+            syndromes,
+            expected_observables,
+            decoder_type=decoder_type,
+            code_task=code_task,
+            decode_batch=decode_batch,
+        )
+
+    def generate_encoding(self, **parameters: Any):
+        """Submit an encoding job and return an object for querying, cancelling, and downloading it."""
+        from .encoding_generation import submit_encoding_generation
+
+        return submit_encoding_generation(self, **parameters)
 
     def backend(self, device: str):
         """Return a device-bound circuit backend."""
