@@ -15,6 +15,8 @@
 """Public API for the MB Cloud client SDK."""
 
 from .client import MBCloudClient
+from .decoding import DecodingResult, RemoteDecodingJob
+from .encoding_generation import RemoteEncodingGeneration
 from .exceptions import ClientError, ServerConnectionError
 from .execution import MeasurementLevel
 from .execution import (ExecutionResult, Job, JobCancelledError,
@@ -25,6 +27,7 @@ from .protocol import decode_circuit, encode_circuit, decode_result, encode_resu
 
 __all__ = [
     "ClientError",
+    "DecodingResult",
     "decode_circuit",
     "decode_result",
     "encode_result",
@@ -39,6 +42,8 @@ __all__ = [
     "ProgramResult",
     "QuantumCircuit",
     "RemoteBackend",
+    "RemoteDecodingJob",
+    "RemoteEncodingGeneration",
     "RemoteJob",
     "RunOptions",
     "ServerConnectionError",

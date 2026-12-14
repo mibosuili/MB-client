@@ -5,7 +5,8 @@ description = "Client SDK for MB Cloud quantum experiments"
 authors = [
     {name = "MB software team", email = "opensource@mbslabs.tech"},
     {name = "wanghongcheng", email = "wanghongcheng@mbslabs.tech"},
-    {name = "huangxiaozhong", email = "huangxiaozhong@mbslabs.tech"}
+    {name = "huangxiaozhong", email = "huangxiaozhong@mbslabs.tech"},
+    {name = "yezewen", email = "yezewen@mbslabs.tech"},
 ]
 readme = "README.md"
 license = "Apache-2.0"

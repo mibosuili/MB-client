@@ -53,6 +53,7 @@ Start with the basic examples in the order below, then explore the visualization
 | [Circuit-to-pulse compilation](examples/basic/circuit_to_pulse_compilation.ipynb) | Define pulse templates, an instruction registry, and calibration parameters from scratch, build a `Target`, and use `schedule()` to compile a reset → X → delay → measurement circuit directly into a `PulseSchedule`. |
 | [Circuit drawing](examples/visualization/circuit_drawing.ipynb) | Text and Matplotlib drawings, with dictionary and JSON style configuration. |
 | [Pulse drawing](examples/visualization/pulse_drawing.ipynb) | Visualize pulse envelopes, independent channel schedules, delays, barriers, and waveforms. |
+| [Quantum error correction](examples/qec/example.ipynb) | Generate a quantum error-correction code, display its circuit diagram, and decode the generated syndrome samples through MB Cloud. |
 
 ## Backend Connection Configuration (Once the Service Is Available)
 
