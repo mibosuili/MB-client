@@ -5,7 +5,7 @@ description: The Python SDK for circuits, pulse exploration, and remote quantum 
 # Quantum experiments, from Python
 
 **MB Client** is the Python SDK from Mibo SLabs. Construct circuits locally,
-inspect pulse models, and submit experiments to an available MB Cloud backend.
+inspect pulse models, and submit experiments or quantum error correction tasks to an available MB Cloud backend.
 
 One vocabulary connects the workflow: **QuantumCircuit → Backend → Job → ExecutionResult**.
 
@@ -31,6 +31,12 @@ One vocabulary connects the workflow: **QuantumCircuit → Backend → Job → E
     Learn about shots, state counts, IQ arrays, and batch results.
 
     [Read the results guide](guides/jobs-and-results.md)
+
+- **Run quantum error correction**
+
+    Submit quantum error code generation and decoding tasks.
+
+    [Read the QEC guide](guides/qec.md)
 
 - **Explore the API**
 

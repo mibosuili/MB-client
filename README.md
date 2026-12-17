@@ -11,13 +11,12 @@ MB Cloud Client also provides unified `Backend`, `Job`, and `ExecutionResult` in
 
 ## Current Availability
 
-**Simulator and hardware backends are still being deployed. Both are currently unavailable, so job submission and execution are not yet supported.**
+**hardware backends is still being deployed.**
 
 Circuit construction, custom gates, basis translation, pulse sequence construction,
 circuit-to-pulse compilation, and visualization are currently available locally.
 The examples below demonstrate these local features and require no backend connection
-or API key. Compiling a pulse schedule does not mean it has been executed on a simulator
-or hardware.
+or API key. Compiling a pulse schedule does not mean it has been executed on a simulator or hardware.
 
 ## Installation
 
